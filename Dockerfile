@@ -9,9 +9,8 @@ COPY src/ ./src/
 COPY tests/ ./tests/
 
 FROM src AS test
-RUN rustup component add rustfmt \
-  && cargo fmt --check \
-  && cargo check \
+RUN cargo fmt --check \
+  && cargo clippy --all-targets -- -D warnings \
   && cargo test
 
 FROM src AS planner

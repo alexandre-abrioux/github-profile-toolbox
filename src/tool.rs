@@ -17,7 +17,7 @@ pub fn generate_tool_from_config(tool_config: &ToolConfig) -> Tool {
     }
     let label = tool_config.label.clone();
     let color = color_option
-        .expect(format!("missing color or icon for item {label}").as_str())
+        .unwrap_or_else(|| panic!("missing color or icon for item {label}"))
         .to_string();
     Tool {
         label,
@@ -30,7 +30,7 @@ pub fn generate_tool_from_slug(slug: &String) -> Tool {
     let icons = &SimpleIcons::global().icons;
     let icon = icons
         .get(slug)
-        .expect(format!("Could not find icon for slug {slug}").as_str());
+        .unwrap_or_else(|| panic!("Could not find icon for slug {slug}"));
     let title = &icon.title;
     let hex = &icon.hex;
     Tool {
