@@ -1,7 +1,7 @@
 /**
-* Code imported from
-* https://github.com/mondeja/simple-icons-website-rs/blob/master/simple-icons/src/sdk/mod.rs
-*/
+ * Code imported from
+ * https://github.com/mondeja/simple-icons-website-rs/blob/master/simple-icons/src/sdk/mod.rs
+ */
 pub mod color;
 mod data;
 mod slug;
