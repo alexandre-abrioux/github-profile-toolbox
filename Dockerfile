@@ -1,4 +1,4 @@
-FROM lukemathwalker/cargo-chef:0.1.78-rust-1.100.1-alpine3.25 AS base
+FROM lukemathwalker/cargo-chef:0.1.79-rust-1.100.1-alpine3.25 AS base
 WORKDIR /app
 COPY rust-toolchain.toml ./
 RUN rustup toolchain install
